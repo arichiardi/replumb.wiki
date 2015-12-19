@@ -1,4 +1,4 @@
-Welcome to the replumb wiki!
+Welcome to the replumb wiki, a plumbing library for your self-hosted ClojureScript REPLs.
 
 Our pages so far:
 
