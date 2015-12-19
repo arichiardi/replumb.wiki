@@ -1,4 +1,4 @@
-## <a name="require-and-load" href="#first">Require and load</a>
+## <a name="require-and-load" href="#require-and-load">Require and load</a>
 
 To effectively use `require` with replumb and all other `cljs.js`-dependent code, something more needs to be said.
 
@@ -52,7 +52,7 @@ and
 [replumb.core/nodejs-options](https://github.com/ScalaConsultants/replumb/blob/0.1.3/src/cljs/replumb/core.cljs#L169)
 were also born to provide an hopefully straightforward external API for it.
 
-## <a name="the-source-job" href="#second">The source job</a>
+## <a name="providing-src" href="#providing-src">Providing source files</a>
 
 The option `:read-file-fn!` is not sufficient alone to provide a working \*load-fn\*. We need a second brand new option, `:src-paths`, which accepts a sequence of strings representing file paths. It *has* to be [sequential](http://clojuredocs.org/clojure.core/sequential_q) or no \*load-fn\* will be added, resulting in the dreaded `"No *load-fn* set"` error.
 
