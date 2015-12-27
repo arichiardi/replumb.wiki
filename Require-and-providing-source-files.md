@@ -18,10 +18,10 @@ Duly, `cljs.js` abstracts `IO` through what is called the \*load-fn\*. This is b
 > map and a callback function: The map will have the following keys:
 >
 >     :name   - the name of the library (a symbol)
->     :macros - modifier signaling a macros namespace load
+>     :macros - modifier signalling a macros namespace load
 >     :path   - munged relative library path (a string)
 >  
->  It is up to the implementor to correctly resolve the corresponding .cljs,
+>  It is up to the implementer to correctly resolve the corresponding .cljs,
 >  .cljc, or .js resource (the order must be respected). If :macros is true
 >  resolution should only consider .clj or .cljc resources (the order must be
 >  respected). Upon resolution the callback should be invoked with a map
@@ -54,7 +54,7 @@ were also born to provide an hopefully straightforward external API for it.
 
 ## <a name="providing-src" href="#providing-src">Providing source files</a>
 
-The option `:read-file-fn!` is not sufficient alone to provide a working \*load-fn\*. We need a second brand new option, `:src-paths`, which accepts a sequence of strings representing file paths. It *has* to be [sequential](http://clojuredocs.org/clojure.core/sequential_q) or no \*load-fn\* will be added, resulting in the dreaded `"No *load-fn* set"` error.
+The option `:read-file-fn!` is not sufficient alone to provide a working \*load-fn\*. We need a second brand new option, `:src-paths`, which accepts a sequence of strings representing file paths. It *has* to be [sequential](http://clojuredocs.org/clojure.core/sequential_q) *and* contain strings or no \*load-fn\* will be added, resulting in the dreaded `"No *load-fn* set"` error.
 
 This opens up another big question, that is how to provide the source files to our environment. It should be now clear that in order for this to work:
 
@@ -71,7 +71,7 @@ nil
 
 The file `clojure/string.cljs` should be available in `:src-paths` or replumb won't be able to employ its `:read-file-fn!` on it in order to read the docstring for `trim`.
 
-One of the biggest tradeoffs of embedding a REPL in your client-side JavaScript app is size. You need all your source files for `doc`, `source` and other REPL perks to work. Not only that, in the particular case of `clojure.string` you also need the Google Closure library. The reason is obvious if we peek [under the carpet](https://github.com/clojure/clojurescript/blob/r1.7.170/src/main/cljs/clojure/string.cljs#L11): `goog.string` is imported as dependency, and might potentially import other Google Closure libraries.
+One of the biggest trade-offs of embedding a REPL in your client-side JavaScript app is size. You need a plethora of source files for `doc`, `source` and other REPL perks to work. For instance, in the particular case of `clojure.string` you need the whole Google Closure library. The reason is obvious if we peek [under the carpet](https://github.com/clojure/clojurescript/blob/r1.7.170/src/main/cljs/clojure/string.cljs#L11): `goog.string` is imported as dependency, and might potentially import other Google Closure libraries. Another recent [issue](https://github.com/ScalaConsultants/replumb/issues/114) showed that even `clojure/core.clj` is needed by some symbol.
 
 One solution could be to include the `out` folder, result of the compilation, in `:src-paths`. This works, and it is exactly what [`browser-repl`](https://github.com/ScalaConsultants/replumb/blob/0.1.3/repl-demo/browser/cljs/replumb_repl/console/cljs.cljs#L34) and [`node-repl`](https://github.com/ScalaConsultants/replumb/blob/0.1.3/scripts/node-repl.sh#L5) are doing at the moment. The problem is that these files were just our app dependencies. They are still missing, for instance, the [Clojure core namespaces](https://github.com/clojure/clojurescript/wiki/Differences-from-Clojure#other-libraries) that were not explicitly required. So a better solution still needs to be thought of.
 
